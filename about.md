@@ -20,8 +20,8 @@ I build algorithmic methods for estimation and reconstruction, especially **stru
 ## Honors
 
 - **Annenberg Fellow**, USC (2022)
-- **IITKGP–GKF Scholarship** (USD 5000), one of ~6 selected from ~1000 students, IIT Kharagpur (2020)
-- **Batch of 1985 Scholarship** (USD 1500), IIT Kharagpur (2018)
+- **IITKGP–GKF Scholarship**, one of ~6 selected from ~1000 students, IIT Kharagpur (2020)
+- **Batch of 1985 Scholarship**, IIT Kharagpur (2018)
 
 ## Relevant Coursework
 
