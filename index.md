@@ -39,5 +39,4 @@ title: Home
 
 - **Lead developer, DRSuite:** built an open-source toolkit spanning phantom generation, spectral estimation (NNLS/ADMM/LADMM), visualization, and CRLB-based acquisition analysis.
 - **Linearized ADMM framework:** achieved reported **3–50× speedups** and **2–15× memory savings** in spatial–spectral map recovery.
-- **Survival pipeline (QRT Challenge ’26):** engineered multimodal leukemia risk features and tuned censoring-aware models (Cox / XGBoost-Cox) against IPCW C-index at \(\tau = 7\) years.
 - **Axon radii estimation from clinical dMRI:** developed ADMM-based modeling validated on synthetic and in-vivo data against stronger-reference protocols.
