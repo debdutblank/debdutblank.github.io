@@ -12,9 +12,6 @@ Developed and benchmarked a linearized ADMM solver for recovering spatial–spec
 ## Low-Rank Regularized Spectral Estimation (USC)
 Designed structured non-convex low-rank estimators for resolving closely spaced spectral components in highly ill-posed multidimensional MR settings, with improved component separability on real datasets.
 
-## Multimodal Survival Analysis for Leukemia Risk (QRT Challenge ’26)
-Built an end-to-end survival modeling pipeline for adult myeloid leukemia prognosis using multi-center clinical and somatic mutation data. Feature engineering included cytogenetics tokenization and variant-allele-frequency summaries. Trained censoring-aware Cox and XGBoost-Cox models with 5-fold CV and tuned against IPCW C-index at \(\tau = 7\) years.
-
 ## Axon Radii Estimation from Clinical dMRI
 Built a predictive estimator for high-b diffusion signals from low-b clinical acquisitions by combining sparse spherical ridgelet angular modeling and bi-exponential radial decay, solved via ADMM. Validated with stress tests on synthetic and in-vivo datasets with strong prediction accuracy and consistent axon radii estimates.
 
