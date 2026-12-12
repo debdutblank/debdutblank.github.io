@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Debdut Mandal — RFIC Design & Signal Processing</title>
+<meta name="description" content="Debdut Mandal, RFIC Design Engineer at Qualcomm. Machine learning for more efficient digital predistortion in RF power amplifiers, plus research in MRI and auditory neuroscience.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#151923;--blue:#204cee;--paper:#faf9f5;--rule:#d6d7d5;--gray:#515865;scroll-behavior:smooth;scroll-padding-top:25px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 'Helvetica Neue',Arial,sans-serif}
+main,header,footer{width:min(86%,1240px);margin:auto}
+a{color:inherit;text-decoration:none}
+a:hover,summary:hover{color:var(--blue)}
+:focus-visible{outline:3px solid #eb883d;outline-offset:4px}
+header,nav,.row,.brand,.links,.btn,footer{display:flex;align-items:center;gap:24px}
+header,footer,.row{justify-content:space-between}
+header{height:88px;border-bottom:1px solid var(--rule);font-size:15px;font-weight:500}
+.brand{gap:10px;font-size:23px;letter-spacing:-1.5px;font-weight:700}
+nav{gap:clamp(18px,3vw,48px)}
+.btn{justify-content:center;width:fit-content;gap:18px;border:1px solid var(--ink);padding:10px 21px;border-radius:32px;font-size:15px;font-weight:500;transition:.2s}
+.btn:hover,.primary{background:var(--blue);color:white;border-color:var(--blue)}
+.primary{padding:13px 24px}
+.primary:hover{background:#112fa6}
+.hero{display:grid;grid-template-columns:46% 54%;align-items:center;padding:clamp(64px,6.5vw,106px) 0;position:relative}
+.label,figcaption,.year{font:12px/1.5 'SFMono-Regular',Consolas,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--blue)}
+.label{display:flex;align-items:center;gap:12px}
+.label:before{content:"";width:32px;height:1px;background:currentColor}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,.contact{font:normal clamp(82px,9.3vw,140px)/.86 'Times New Roman',serif;letter-spacing:-.068em}
+h1{margin:28px 0}
+em{color:var(--blue);font-style:normal}
+p{color:var(--gray)}
+.hero p{max-width:445px;font-size:clamp(18px,1.45vw,22px);letter-spacing:-.02em;line-height:1.52}
+.links{margin-top:30px;flex-wrap:wrap;gap:24px;font-size:15px;font-weight:500}
+figure{position:relative;margin:0 -7% 0 -6%}
+figure canvas{display:block;width:100%;aspect-ratio:1.38;cursor:crosshair;touch-action:pan-y}
+figcaption{display:flex;align-items:center;justify-content:center;gap:18px;color:var(--gray);font-size:11px}
+button{cursor:pointer;color:var(--ink);background:none;border:1px solid #c5c9ce;border-radius:50%;width:38px;height:38px;font-size:18px}
+button:hover{border-color:var(--blue);color:var(--blue)}
+section:not(.hero),footer{padding:64px 0 82px;border-top:1px solid var(--rule)}
+h2,.contact{font-size:clamp(44px,4.6vw,72px);line-height:1.08;letter-spacing:-.05em}
+.row{margin-bottom:38px}
+.row a,.inline{color:var(--blue);font-weight:500}
+.row a:hover,.inline:hover,.links a:not(.btn):hover{text-decoration:underline;text-underline-offset:5px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.art{width:100%;display:block;border-radius:10px;margin-bottom:22px}
+h3,summary{font-weight:500;font-size:23px;letter-spacing:-.035em;line-height:1.25}
+article p,details p,.bio p{margin:12px 0 18px}
+details,.paper{border-top:1px solid var(--rule);padding:24px 0}
+details:first-of-type{margin-top:40px}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--blue)}
+details[open] summary:after{content:"−"}
+details p{max-width:760px}
+.paper{display:grid;grid-template-columns:12% 1fr 35px;gap:10px}
+.paper p{font-size:15px;margin-top:10px}
+.year{padding-top:5px}
+.paper span:last-child{font-size:24px}
+.bio{display:grid;grid-template-columns:30% 1fr;gap:9%;align-items:start}
+img{width:100%;border-radius:10px}
+.bio p{font-size:18px}
+.bio h3{margin-top:28px}
+footer{align-items:start;flex-wrap:wrap}
+footer .links{margin:10px 0}
+@media(max-width:850px){
+main,header,footer{width:90%}
+.hero{grid-template-columns:50% 50%}
+.hero .links{gap:14px}
+figure{margin:0 -7% 0 -4%}
+.grid{gap:16px}
+h3,summary{font-size:20px}
+}
+@media(max-width:700px){
+header{height:auto;padding:18px 0;flex-wrap:wrap;gap:16px}
+nav{order:3;width:100%;justify-content:space-between;font-size:14px;gap:8px}
+.btn{padding:9px 16px}
+.hero,.grid,.bio{grid-template-columns:1fr}
+.hero{padding:46px 0 36px}
+h1{font-size:clamp(76px,21vw,108px);margin:22px 0}
+figure{margin:12px -4% 0}
+.grid,.bio{gap:32px}
+.row{align-items:start;flex-direction:column;gap:14px;margin-bottom:24px}
+section:not(.hero),footer{padding:40px 0}
+.paper{grid-template-columns:1fr 24px}
+.year{grid-column:1/-1}
+.bio img{max-width:260px}
+.links{gap:16px}
+.label,figcaption{font-size:10px}
+}
+#rf{display:grid;grid-template-columns: .87fr 1.13fr;align-items:center;gap:6%}
+#rf h2{margin:22px 0;font-size:clamp(40px,4vw,62px)}
+#rf p{font-size:18px;max-width:46ch}
+#rf .note{font-size:14px;margin-top:18px}
+.scope{min-width:0;background:#101d40;color:#fff;border-radius:16px;padding:clamp(20px,2.3vw,34px);font:13px/1.5 ui-monospace,monospace}
+.scope label,.readout{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.scope output{color:#94f2d6}
+.scope svg{display:block;width:100%;margin:16px 0 4px}
+.scope input{display:block;width:100%;margin:10px 0 14px;accent-color:#93f3da;cursor:pointer;height:28px}
+.scope input:focus-visible{outline-color:white}
+.readout{padding-top:16px;border-top:1px solid #405071}
+.readout output{font-size:20px}
+.scope path{fill:none;stroke-width:1.7;vector-effect:non-scaling-stroke}
+.scope text{font-size:17px;fill:#e1ebff}
+@media(max-width:880px){
+ #rf{grid-template-columns:1fr;gap:28px}
+ #rf p{max-width:64ch}
+ nav{gap:14px}
+}
+@media(max-width:760px){
+ header{height:auto;padding:18px 0;flex-wrap:wrap;gap:16px}
+ nav{order:3;width:100%;justify-content:space-between;font-size:clamp(11px,3.3vw,15px);gap:4px}
+}
+@media(max-width:420px){
+ .scope{font-size:12px;padding:16px}
+ .scope text{font-size:20px}
+ .hero .links{font-size:14px;gap:12px}
+ .hero .btn{font-size:14px;padding:10px 14px}
+ .label{letter-spacing:.045em}
+}
+@media(prefers-reduced-motion:reduce)
+{:root{scroll-behavior:auto}}
+</style>
+</head>
+<body id="top">
+<header>
+<a href="#top" class="brand" aria-label="Debdut Mandal home"><svg width="40" height="34" viewBox="0 0 40 34" aria-hidden="true"><path d="M1 17h4l4-9 5 19 6-25 6 30 5-21 4 6h4" fill="none" stroke="#204cee" stroke-width="2.6" stroke-linejoin="round"/></svg>DM</a>
+<nav><a href="#rf">RF design</a><a href="#work">Research</a><a href="#publications">Publications</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<a class="btn" href="assets/pdf/CV.pdf">View CV ↗</a>
+</header>
+<main>
+<section class="hero">
+<div><div class="label">RFIC Design Engineer at Qualcomm</div>
+<h1>Debdut<br>Mandal<em>.</em></h1>
+<p>I use machine learning to make digital predistortion more efficient for RF power amplifiers. My earlier research focused on MRI reconstruction and how the brain encodes sound.</p>
+<div class="links"><a class="btn primary" href="#rf">Explore my work ↓</a><a href="mailto:debdutmandal123@gmail.com">Get in touch ↗</a></div></div>
+<figure><canvas width="1104" height="800" aria-label="Illustrative wireframe of overlapping spectral peaks"></canvas>
+<figcaption><button aria-label="Previous visualization">←</button><span aria-live="polite">Fig. 01 / Spectral peaks</span><button aria-label="Next visualization">→</button></figcaption></figure>
+</section>
+<section id="rf" aria-labelledby="rf-title">
+<div>
+<div class="label">RFIC design · Qualcomm</div>
+<h2 id="rf-title">More efficient digital predistortion</h2>
+<p>At Qualcomm, I explore how machine learning can make digital predistortion (DPD) more efficient for RF power amplifiers.</p>
+<p class="note">A power amplifier can compress the peaks of a signal. DPD reshapes the signal before amplification so the output more closely follows the intended waveform.</p>
+<p class="note">Move the slider to see how the corrected output approaches the target. This simulation illustrates DPD alone. It uses an idealized amplifier and contains no Qualcomm data or machine learning model.</p>
+</div>
+<div class="scope">
+<div class="readout" style="padding:0;border:0"><span>Waveform comparison</span><span>Simulation</span></div>
+<svg viewBox="0 0 600 330" role="img" aria-labelledby="plot-title">
+<title id="plot-title">Target waveform, compressed amplifier output and output after predistortion, on the same amplitude scale</title>
+<defs><pattern id="grid" width="48" height="22" x="110" patternUnits="userSpaceOnUse"><rect width="48" height="22" stroke="#324268" fill="none"/></pattern></defs>
+<rect x="110" width="480" height="330" fill="url(#grid)"/>
+<text x="0" y="61">Target</text><text x="0" y="171">No DPD</text><text x="0" y="281">With DPD</text>
+<path id="target" stroke="#a1baff"/><path id="raw" stroke="#ffc47f"/><path id="guide" stroke="#a1baff" stroke-dasharray="4 5" opacity=".75"/><path id="corrected" stroke="#94f2d6"/>
+</svg>
+<label for="strength">DPD strength<output id="amount" for="strength">65%</output></label>
+<input id="strength" type="range" min="0" max="100" step="1" value="65">
+<div class="readout"><span>RMS error relative to target</span><output for="strength" id="error"></output></div>
+</div>
+</section>
+<section id="work">
+<div class="row"><h2>Selected research</h2><a href="https://github.com/debdutblank">GitHub ↗</a></div>
+<div class="grid">
+<article><svg class="art" viewBox="0 0 360 216" aria-hidden="true" style="background:#122969" fill="none" stroke="#a2caff" stroke-width="1"><ellipse cx="180" cy="108" rx="18" ry="10" transform="rotate(0 180 108)"/><ellipse cx="180" cy="108" rx="20.5" ry="11.6" transform="rotate(3 180 108)"/><ellipse cx="180" cy="108" rx="23" ry="13.2" transform="rotate(6 180 108)"/><ellipse cx="180" cy="108" rx="25.5" ry="14.8" transform="rotate(9 180 108)"/><ellipse cx="180" cy="108" rx="28" ry="16.4" transform="rotate(12 180 108)"/><ellipse cx="180" cy="108" rx="30.5" ry="18" transform="rotate(15 180 108)"/><ellipse cx="180" cy="108" rx="33" ry="19.6" transform="rotate(18 180 108)"/><ellipse cx="180" cy="108" rx="35.5" ry="21.200000000000003" transform="rotate(21 180 108)"/><ellipse cx="180" cy="108" rx="38" ry="22.8" transform="rotate(24 180 108)"/><ellipse cx="180" cy="108" rx="40.5" ry="24.4" transform="rotate(27 180 108)"/><ellipse cx="180" cy="108" rx="43" ry="26" transform="rotate(30 180 108)"/><ellipse cx="180" cy="108" rx="45.5" ry="27.6" transform="rotate(33 180 108)"/><ellipse cx="180" cy="108" rx="48" ry="29.200000000000003" transform="rotate(36 180 108)"/><ellipse cx="180" cy="108" rx="50.5" ry="30.8" transform="rotate(39 180 108)"/><ellipse cx="180" cy="108" rx="53" ry="32.400000000000006" transform="rotate(42 180 108)"/><ellipse cx="180" cy="108" rx="55.5" ry="34" transform="rotate(45 180 108)"/><ellipse cx="180" cy="108" rx="58" ry="35.6" transform="rotate(48 180 108)"/><ellipse cx="180" cy="108" rx="60.5" ry="37.2" transform="rotate(51 180 108)"/><ellipse cx="180" cy="108" rx="63" ry="38.8" transform="rotate(54 180 108)"/><ellipse cx="180" cy="108" rx="65.5" ry="40.400000000000006" transform="rotate(57 180 108)"/><ellipse cx="180" cy="108" rx="68" ry="42" transform="rotate(60 180 108)"/><ellipse cx="180" cy="108" rx="70.5" ry="43.6" transform="rotate(63 180 108)"/><ellipse cx="180" cy="108" rx="73" ry="45.2" transform="rotate(66 180 108)"/><ellipse cx="180" cy="108" rx="75.5" ry="46.800000000000004" transform="rotate(69 180 108)"/><ellipse cx="180" cy="108" rx="78" ry="48.400000000000006" transform="rotate(72 180 108)"/><ellipse cx="180" cy="108" rx="80.5" ry="50" transform="rotate(75 180 108)"/><ellipse cx="180" cy="108" rx="83" ry="51.6" transform="rotate(78 180 108)"/><ellipse cx="180" cy="108" rx="85.5" ry="53.2" transform="rotate(81 180 108)"/><ellipse cx="180" cy="108" rx="88" ry="54.800000000000004" transform="rotate(84 180 108)"/><ellipse cx="180" cy="108" rx="90.5" ry="56.400000000000006" transform="rotate(87 180 108)"/><ellipse cx="180" cy="108" rx="93" ry="58" transform="rotate(90 180 108)"/><ellipse cx="180" cy="108" rx="95.5" ry="59.6" transform="rotate(93 180 108)"/><ellipse cx="180" cy="108" rx="98" ry="61.2" transform="rotate(96 180 108)"/><ellipse cx="180" cy="108" rx="100.5" ry="62.800000000000004" transform="rotate(99 180 108)"/><ellipse cx="180" cy="108" rx="103" ry="64.4" transform="rotate(102 180 108)"/><ellipse cx="180" cy="108" rx="105.5" ry="66" transform="rotate(105 180 108)"/><ellipse cx="180" cy="108" rx="108" ry="67.6" transform="rotate(108 180 108)"/><ellipse cx="180" cy="108" rx="110.5" ry="69.2" transform="rotate(111 180 108)"/></svg><h3>DRSuite</h3><p>As lead developer, I built an open-source toolkit for simulating MRI data, estimating diffusion–relaxation spectra and visualizing tissue compartments.</p><a class="inline" href="https://drsuite.org">Visit DRSuite ↗</a></article>
+<article><svg class="art" viewBox="0 0 360 216" aria-hidden="true" style="background:#e5e9ff" fill="none" stroke="#254ae5" stroke-width="1"><path d="M-5 25 C120 25 106 240 180 108 S245 200 365 25"/><path d="M-5 29.5 C120 29.5 106 234 180 108 S245 194 365 29.5"/><path d="M-5 34 C120 34 106 228 180 108 S245 188 365 34"/><path d="M-5 38.5 C120 38.5 106 222 180 108 S245 182 365 38.5"/><path d="M-5 43 C120 43 106 216 180 108 S245 176 365 43"/><path d="M-5 47.5 C120 47.5 106 210 180 108 S245 170 365 47.5"/><path d="M-5 52 C120 52 106 204 180 108 S245 164 365 52"/><path d="M-5 56.5 C120 56.5 106 198 180 108 S245 158 365 56.5"/><path d="M-5 61 C120 61 106 192 180 108 S245 152 365 61"/><path d="M-5 65.5 C120 65.5 106 186 180 108 S245 146 365 65.5"/><path d="M-5 70 C120 70 106 180 180 108 S245 140 365 70"/><path d="M-5 74.5 C120 74.5 106 174 180 108 S245 134 365 74.5"/><path d="M-5 79 C120 79 106 168 180 108 S245 128 365 79"/><path d="M-5 83.5 C120 83.5 106 162 180 108 S245 122 365 83.5"/><path d="M-5 88 C120 88 106 156 180 108 S245 116 365 88"/><path d="M-5 92.5 C120 92.5 106 150 180 108 S245 110 365 92.5"/><path d="M-5 97 C120 97 106 144 180 108 S245 104 365 97"/><path d="M-5 101.5 C120 101.5 106 138 180 108 S245 98 365 101.5"/><path d="M-5 106 C120 106 106 132 180 108 S245 92 365 106"/><path d="M-5 110.5 C120 110.5 106 126 180 108 S245 86 365 110.5"/><path d="M-5 115 C120 115 106 120 180 108 S245 80 365 115"/><path d="M-5 119.5 C120 119.5 106 114 180 108 S245 74 365 119.5"/><path d="M-5 124 C120 124 106 108 180 108 S245 68 365 124"/><path d="M-5 128.5 C120 128.5 106 102 180 108 S245 62 365 128.5"/><path d="M-5 133 C120 133 106 96 180 108 S245 56 365 133"/><path d="M-5 137.5 C120 137.5 106 90 180 108 S245 50 365 137.5"/><path d="M-5 142 C120 142 106 84 180 108 S245 44 365 142"/><path d="M-5 146.5 C120 146.5 106 78 180 108 S245 38 365 146.5"/><path d="M-5 151 C120 151 106 72 180 108 S245 32 365 151"/><path d="M-5 155.5 C120 155.5 106 66 180 108 S245 26 365 155.5"/><path d="M-5 160 C120 160 106 60 180 108 S245 20 365 160"/><path d="M-5 164.5 C120 164.5 106 54 180 108 S245 14 365 164.5"/><path d="M-5 169 C120 169 106 48 180 108 S245 8 365 169"/><path d="M-5 173.5 C120 173.5 106 42 180 108 S245 2 365 173.5"/><path d="M-5 178 C120 178 106 36 180 108 S245 -4 365 178"/><path d="M-5 182.5 C120 182.5 106 30 180 108 S245 -10 365 182.5"/><path d="M-5 187 C120 187 106 24 180 108 S245 -16 365 187"/><path d="M-5 191.5 C120 191.5 106 18 180 108 S245 -22 365 191.5"/></svg><h3>Faster MRI reconstruction</h3><p>My linearized ADMM solver recovered spatial–spectral maps 3–50× faster using 2–15× less memory than the methods we benchmarked.</p><a class="inline" href="#paper0">View publication ↓</a></article>
+<article><svg class="art" viewBox="0 0 360 216" aria-hidden="true" style="background:#f5e3d5" fill="none" stroke="#aa4420" stroke-width="1"><ellipse cx="80" cy="108" rx="33" ry="18" transform="rotate(24 80 108)"/><ellipse cx="85.4" cy="108" rx="33" ry="20.211396297128182" transform="rotate(24 85.4 108)"/><ellipse cx="90.8" cy="108" rx="33" ry="26.53008366703194" transform="rotate(24 90.8 108)"/><ellipse cx="96.2" cy="108" rx="33" ry="36.0545703772909" transform="rotate(24 96.2 108)"/><ellipse cx="101.6" cy="108" rx="33" ry="47.42599096705904" transform="rotate(24 101.6 108)"/><ellipse cx="107" cy="108" rx="33" ry="59.02197657276861" transform="rotate(24 107 108)"/><ellipse cx="112.4" cy="108" rx="33" ry="69.18811947635392" transform="rotate(24 112.4 108)"/><ellipse cx="117.80000000000001" cy="108" rx="33" ry="76.47400866019791" transform="rotate(24 117.80000000000001 108)"/><ellipse cx="123.2" cy="108" rx="33" ry="79.84016100414324" transform="rotate(24 123.2 108)"/><ellipse cx="128.6" cy="108" rx="33" ry="78.80632509986927" transform="rotate(24 128.6 108)"/><ellipse cx="134" cy="108" rx="33" ry="73.51999906934691" transform="rotate(24 134 108)"/><ellipse cx="139.4" cy="108" rx="33" ry="64.7353869002736" transform="rotate(24 139.4 108)"/><ellipse cx="144.8" cy="108" rx="33" ry="53.705795613449" transform="rotate(24 144.8 108)"/><ellipse cx="150.2" cy="108" rx="33" ry="42.00482503664874" transform="rotate(24 150.2 108)"/><ellipse cx="155.60000000000002" cy="108" rx="33" ry="31.30186117028194" transform="rotate(24 155.60000000000002 108)"/><ellipse cx="161" cy="108" rx="33" ry="23.123903669986046" transform="rotate(24 161 108)"/><ellipse cx="166.4" cy="108" rx="33" ry="18.637707692807894" transform="rotate(24 166.4 108)"/><ellipse cx="171.8" cy="108" rx="33" ry="18.483322088561877" transform="rotate(24 171.8 108)"/><ellipse cx="177.2" cy="108" rx="33" ry="22.682773163929255" transform="rotate(24 177.2 108)"/><ellipse cx="182.60000000000002" cy="108" rx="33" ry="30.636922173230133" transform="rotate(24 182.60000000000002 108)"/><ellipse cx="188" cy="108" rx="33" ry="41.21094487995008" transform="rotate(24 188 108)"/><ellipse cx="193.4" cy="108" rx="33" ry="52.896237757676865" transform="rotate(24 193.4 108)"/><ellipse cx="198.8" cy="108" rx="33" ry="64.02565155475472" transform="rotate(24 198.8 108)"/><ellipse cx="204.2" cy="108" rx="33" ry="73.01134469311502" transform="rotate(24 204.2 108)"/><ellipse cx="209.60000000000002" cy="108" rx="33" ry="78.57132178351253" transform="rotate(24 209.60000000000002 108)"/><ellipse cx="215" cy="108" rx="33" ry="79.91233684208774" transform="rotate(24 215 108)"/><ellipse cx="220.4" cy="108" rx="33" ry="76.84306627303894" transform="rotate(24 220.4 108)"/><ellipse cx="225.8" cy="108" rx="33" ry="69.80140514548097" transform="rotate(24 225.8 108)"/><ellipse cx="231.20000000000002" cy="108" rx="33" ry="59.79199238477586" transform="rotate(24 231.20000000000002 108)"/><ellipse cx="236.60000000000002" cy="108" rx="33" ry="48.24287820482378" transform="rotate(24 236.60000000000002 108)"/><ellipse cx="242" cy="108" rx="33" ry="36.801783143215374" transform="rotate(24 242 108)"/><ellipse cx="247.4" cy="108" rx="33" ry="27.101016571198" transform="rotate(24 247.4 108)"/><ellipse cx="252.8" cy="108" rx="33" ry="20.524593925975687" transform="rotate(24 252.8 108)"/><ellipse cx="258.20000000000005" cy="108" rx="33" ry="18.010778219548147" transform="rotate(24 258.20000000000005 108)"/><ellipse cx="263.6" cy="108" rx="33" ry="19.918217370938365" transform="rotate(24 263.6 108)"/><ellipse cx="269" cy="108" rx="33" ry="25.974775646186245" transform="rotate(24 269 108)"/><ellipse cx="274.4" cy="108" rx="33" ry="35.31635946185792" transform="rotate(24 274.4 108)"/><ellipse cx="279.8" cy="108" rx="33" ry="46.610198246386446" transform="rotate(24 279.8 108)"/></svg><h3>How the cortex hears harmonics</h3><p>I compared responses to paired tones and individual tones in the mouse auditory cortex to study how neurons encode fundamental frequency.</p><a class="inline" href="#paper1">View publication ↓</a></article>
+</div>
+<details><summary>Separating overlapping MRI spectra</summary><p>I used structured low-rank models to distinguish closely spaced spectral components in multidimensional MR data. The regularization improved separation on real datasets.</p></details>
+<details><summary>Estimating axon radii on clinical scanners</summary><p>I combined spherical ridgelets and a bi-exponential decay model to predict high-b diffusion signals from low-b measurements. I tested the estimates on simulated and in-vivo data.</p><a class="inline" href="#paper2">View publication ↓</a></details>
+</section>
+<section id="publications"><div class="row"><h2>Publications</h2><a href="https://scholar.google.com/citations?user=CDlY6_EAAAAJ&hl=en">Google Scholar ↗</a></div>
+<a class="paper" id="paper0" href="https://scholar.google.com/scholar?q=An%20Efficient%20Algorithm%20for%20Spatial-Spectral%20Partial%20Volume%20Compartment%20Mapping%20with%20Applications%20to%20Multicomponent%20Diffusion%20and%20Relaxation%20MRI"><span class="year">2025</span><div><h3>An Efficient Algorithm for Spatial-Spectral Partial Volume Compartment Mapping with Applications to Multicomponent Diffusion and Relaxation MRI</h3><p>Y. Liu, <b>D. Mandal</b>*, C. Liao, K. Setsompop, J. Haldar<br>* Equal contribution</p></div><span aria-label="Search Google Scholar">↗</span></a>
+<a class="paper" id="paper1" href="https://scholar.google.com/scholar?q=Differential%20encoding%20of%20two-tone%20harmonics%20in%20the%20male%20and%20female%20mouse%20auditory%20cortex"><span class="year">2024</span><div><h3>Differential encoding of two-tone harmonics in the male and female mouse auditory cortex</h3><p>A. De, S. Agarwalla, R. Kaushik, <b>D. Mandal</b>, S. Bandyopadhyay<br>Journal of Neuroscience</p></div><span aria-label="Search Google Scholar">↗</span></a>
+<a class="paper" id="paper2" href="https://scholar.google.com/scholar?q=In-vivo%20estimation%20of%20axon%20radii%20from%20clinical%20scanners"><span class="year">2023</span><div><h3>In-vivo estimation of axon radii from clinical scanners</h3><p><b>D. Mandal</b>, L. Ning, Y. Rathi<br>IEEE ISBI</p></div><span aria-label="Search Google Scholar">↗</span></a>
+</section>
+<section class="bio" id="about">
+<img src="assets/img/portrait.jpg" alt="Debdut Mandal" loading="lazy">
+<div><h2>About me</h2><p>I joined Qualcomm in August 2026 as an RFIC Design Engineer. My focus is on using machine learning to improve the efficiency of digital predistortion for power amplifiers. My path to radio circuits started with a different kind of signal. At IIT Kharagpur, I studied how neurons respond to pairs of tones. At USC, I developed algorithms to separate overlapping signals in MRI data.</p>
+<p>What connects these projects for me is the question of what survives when a signal changes form, whether it passes through a circuit or becomes an image. I use Python and MATLAB to explore inverse problems, optimization and uncertainty.</p>
+<h3>University of Southern California</h3><p>M.S. in Electrical Engineering · 2025</p>
+<h3>IIT Kharagpur</h3><p>Integrated B.Tech. and M.Tech. in Electronics and Electrical Communication Engineering · 2022</p>
+<details><summary>Honors</summary><p>Annenberg Fellow, USC (2022)<br>IITKGP–GKF Scholarship (2020)<br>Batch of 1985 Scholarship, IIT Kharagpur (2018)</p></details>
+<a class="btn" href="assets/pdf/CV.pdf">View CV ↗</a></div></section>
+</main>
+<footer id="contact"><div><h2>Get in touch</h2><a class="inline" href="mailto:debdutmandal123@gmail.com">debdutmandal123@gmail.com ↗</a></div>
+<div class="links"><a href="https://github.com/debdutblank">GitHub ↗</a><a href="https://scholar.google.com/citations?user=CDlY6_EAAAAJ&hl=en">Google Scholar ↗</a><a href="#top">Back to top ↑</a></div></footer>
+<script>
+const byId=id=>document.getElementById(id);
+const strength=byId('strength');
+// Memoryless amplitude compression with an analytic inverse for this illustration.
+function renderDPD(){
+  const mix=Number(strength.value)/100;
+  const curves={target:[],raw:[],guide:[],corrected:[]};
+  let residual=0,energy=0;
+  for(let k=0;k<=800;k++){
+    const t=k/800, phase=2*Math.PI*t;
+    const target=.98*Math.sin(6*phase)*(.75-.25*Math.cos(2*phase));
+    const drive=target+mix*(Math.atanh(target)-target);
+    const corrected=Math.tanh(drive);
+    residual+=(corrected-target)**2;
+    energy+=target**2;
+    function point(key,center,value){
+      curves[key].push((k?'L':'M')+(110+480*t).toFixed(2)+' '+(center-49*value).toFixed(2));
+    }
+    point('target',55,target);
+    point('raw',165,Math.tanh(target));
+    point('guide',275,target);
+    point('corrected',275,corrected);
+  }
+  for(const [key,path] of Object.entries(curves))byId(key).setAttribute('d',path.join(' '));
+  byId('amount').textContent=strength.value+'%';
+  byId('error').textContent=(100*Math.sqrt(residual/energy)).toFixed(1)+'%';
+  strength.setAttribute('aria-valuetext',strength.value+' percent');
+}
+strength.addEventListener('input',renderDPD);
+renderDPD();
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+const labels=['Spectral peaks','Wave packet','Interference'];
+let mode=0,angle=0;
+function height(x,y){
+  const g=(u,v,w)=>Math.exp(-((x-u)**2+(y-v)**2)/w);
+  if(mode===0)return 438*g(-.22,-.15,.096)+260*g(.46,.17,.075)+148*g(-.39,.55,.052);
+  if(mode===1)return 290*Math.cos(10*x)*g(0,0,.44);
+  return 122*(Math.cos(9*x)+Math.sin(9*y))*g(0,0,.7);
+}
+function draw(){
+  ctx.clearRect(0,0,1104,800);
+  const base=mode===0?525:415;
+  const project=(x,y)=>[552+330*x-194*y,base+(100+angle)*x+130*y-height(x,y)];
+  const n=76;
+  for(let j=0;j<n;j++){
+    const y=2*j/n-1,next=y+2/n;
+    ctx.beginPath();
+    for(let i=0;i<=n;i++)ctx.lineTo(...project(2*i/n-1,y));
+    for(let i=n;i>=0;i--)ctx.lineTo(...project(2*i/n-1,next));
+    ctx.closePath();
+    ctx.fillStyle='#faf9f5';ctx.fill();
+    ctx.lineWidth=1.45;ctx.strokeStyle='#204cee';ctx.stroke();
+    ctx.beginPath();
+    for(let i=0;i<=n;i++){
+      const x=2*i/n-1;
+      ctx.moveTo(...project(x,y));ctx.lineTo(...project(x,next));
+    }
+    ctx.lineWidth=1.1;ctx.strokeStyle='#4262e9';ctx.stroke();
+  }
+}
+document.querySelectorAll('figcaption button').forEach((b,i)=>b.onclick=()=>{
+  mode=(mode+(i?1:2))%3;
+  canvas.setAttribute('aria-label','Illustrative wireframe: '+labels[mode]);
+  document.querySelector('figcaption span').textContent='Fig. 0'+(mode+1)+' / '+labels[mode];
+  draw();
+});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  let frame;
+  function tilt(value){angle=value;cancelAnimationFrame(frame);frame=requestAnimationFrame(draw)}
+  canvas.onpointermove=e=>tilt(65*(e.offsetX/canvas.clientWidth-.5));
+  canvas.onpointerleave=()=>tilt(0);
+}
+draw();
+</script>
+</body></html>
